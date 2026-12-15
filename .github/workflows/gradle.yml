@@ -19,7 +19,7 @@ jobs:
         with:
           cache-provider: basic
       - name: Build with Gradle
-        run: ./gradlew --no-daemon buildAndCollect
+        run: ./gradlew --no-daemon :1.20.1-fabric:buildAndCollect
       - uses: actions/upload-artifact@v6
         with:
           name: Gnetum
