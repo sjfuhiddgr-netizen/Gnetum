@@ -14,7 +14,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.PlayerRideableJumping;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
@@ -283,8 +282,8 @@ public class VanillaHuds {
             .blend(true)
             .depth(false)
             .onRender(() -> {
-                if (gui().getDebugOverlay().showDebugScreen()) {
-                    gui().getDebugOverlay().render(guiGraphics);
+                if (accessor().gnetum$getDebugOverlay().showDebugScreen()) {
+                    accessor().gnetum$getDebugOverlay().render(guiGraphics);
                 }
             })
             .build();
@@ -379,12 +378,12 @@ public class VanillaHuds {
                 Objective objective = null;
                 PlayerTeam playerTeam = scoreboard.getPlayersTeam(Minecraft.getInstance().player.getScoreboardName());
                 if (playerTeam != null) {
-                    DisplaySlot displaySlot = DisplaySlot.teamColorToSlot(playerTeam.getColor());
-                    if (displaySlot != null) {
-                        objective = scoreboard.getDisplayObjective(displaySlot);
+                    int slotId = playerTeam.getColor().getId();
+                    if (slotId >= 0) {
+                        objective = scoreboard.getDisplayObjective(3 + slotId);
                     }
                 }
-                Objective objective2 = objective != null ? objective : scoreboard.getDisplayObjective(DisplaySlot.SIDEBAR);
+                Objective objective2 = objective != null ? objective : scoreboard.getDisplayObjective(1);
                 if (objective2 != null) {
                     accessor().invokeDisplayScoreboardSidebar(guiGraphics, objective2);
                 }
@@ -407,7 +406,7 @@ public class VanillaHuds {
             .depth(false)
             .onRender(() -> {
                 Scoreboard scoreboard = Minecraft.getInstance().level.getScoreboard();
-                Objective objective2 = scoreboard.getDisplayObjective(DisplaySlot.LIST);
+                Objective objective2 = scoreboard.getDisplayObjective(0);
                 if (!Minecraft.getInstance().options.keyPlayerList.isDown() || Minecraft.getInstance().isLocalServer() && Minecraft.getInstance().player.connection.getListedOnlinePlayers().size() <= 1 && objective2 == null) {
                     gui().getTabList().setVisible(false);
                 } else {
