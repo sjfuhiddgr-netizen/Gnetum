@@ -277,13 +277,17 @@ public class VanillaHuds {
                 accessor().invokeRenderEffects(guiGraphics());
             })
             .build();
+    private static net.minecraft.client.gui.components.DebugScreenOverlay legacyDebugOverlay;
     public static final Hud DEBUG_OVERLAY = Hud.builder()
             .id("debug_overlay")
             .blend(true)
             .depth(false)
             .onRender(() -> {
                 if (Minecraft.getInstance().options.renderDebug) {
-                    accessor().gnetum$getDebugOverlay().render(guiGraphics);
+                    if (VanillaHuds.legacyDebugOverlay == null) {
+                        VanillaHuds.legacyDebugOverlay = new net.minecraft.client.gui.components.DebugScreenOverlay(Minecraft.getInstance());
+                    }
+                    VanillaHuds.legacyDebugOverlay.render(guiGraphics);
                 }
             })
             .build();
