@@ -82,7 +82,7 @@ stonecutter {
         }
 
         fabricUnobfuscated (listOf("26.4", "26.3", "26.2", "26.1"))
-        fabric (listOf("1.21.11", "1.21.4", "1.21.1"))
+        fabric (listOf("1.21.11", "1.21.4", "1.21.1", "1.20.1"))
         neoforge (listOf("26.4", "26.3", "26.2", "26.1", "1.21.11"))
         forge (listOf())
 
