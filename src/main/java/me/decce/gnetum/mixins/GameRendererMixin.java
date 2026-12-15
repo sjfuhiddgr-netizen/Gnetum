@@ -106,7 +106,7 @@ public class GameRendererMixin {
 		//? }
 	}
 
-	//? >=1.21.10 {
+	//? if >=1.21.10 || <=1.20.4 {
 	//? >=26.2 {
 	/*@Inject(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;extractRenderState(Lnet/minecraft/client/DeltaTracker;ZZ)V"))
 	*///? } else >26 {
@@ -123,7 +123,7 @@ public class GameRendererMixin {
 	}
 	//? }
 
-	//? <=1.21.4 {
+	//? >=1.21.1 && <=1.21.4 {
 	/*//? >=1.21.1 {
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
 	//? } else {
