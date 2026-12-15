@@ -10,11 +10,17 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+//? <=1.20.4
+//import net.minecraft.client.main.GameConfig;
+
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
 	//? >=26.2 {
 	/*@Inject(method = "onGameLoadFinished", at = @At("TAIL"))
 	private void gnetum$finishInitialization(CallbackInfo ci)
+	*///? } elif <=1.20.4 {
+	/*@Inject(method = "<init>", at = @At("TAIL"))
+	private void gnetum$finishInitialization(GameConfig gameConfig, CallbackInfo ci)
 	*///? } else {
 	@Inject(method = "buildInitialScreens", at = @At("TAIL"))
 	private void gnetum$finishInitialization(CallbackInfoReturnable<Runnable> cir)
