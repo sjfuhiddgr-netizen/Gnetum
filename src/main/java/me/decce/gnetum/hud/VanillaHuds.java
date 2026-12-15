@@ -282,7 +282,7 @@ public class VanillaHuds {
             .blend(true)
             .depth(false)
             .onRender(() -> {
-                if (accessor().gnetum$getDebugOverlay().showDebugScreen()) {
+                if (Minecraft.getInstance().options.renderDebug) {
                     accessor().gnetum$getDebugOverlay().render(guiGraphics);
                 }
             })
