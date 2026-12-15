@@ -204,6 +204,8 @@ public class GameRendererMixin {
 			Gnetum.renderingGuiInjection = true;
 			gui.render(guiGraphics, deltaTracker);
 			Gnetum.renderingGuiInjection = false;
+			// HudMixin clears this at the end of Gui.render; restore it for the HUD passes that follow
+			SharedValues.guiGraphics = guiGraphics;
 		}
 	}
 
