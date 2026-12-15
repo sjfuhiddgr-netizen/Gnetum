@@ -109,7 +109,9 @@ public interface GuiAccessor {
     //? <=1.21.4 {
     /*@Accessor("subtitleOverlay")
     SubtitleOverlay gnetum$getSubtitleOverlay();
+    //? >=1.21.1 {
     @Accessor("debugOverlay")
     net.minecraft.client.gui.components.DebugScreenOverlay gnetum$getDebugOverlay();
+    //? }
     *///? }
 }
